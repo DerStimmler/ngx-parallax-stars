@@ -15,6 +15,32 @@
       "description": "Automerge patch updates after CI passes",
       "matchUpdateTypes": ["patch"],
       "automerge": true
+    },
+    {
+      "description": "Managed by Nx: update these with `nx migrate`. Security updates still open a PR through vulnerabilityAlerts",
+      "matchDatasources": ["npm"],
+      "matchPackageNames": [
+        "nx",
+        "@nx/**",
+        "@angular/**",
+        "@angular-devkit/**",
+        "@schematics/angular",
+        "angular-eslint",
+        "@angular-eslint/**",
+        "typescript",
+        "typescript-eslint",
+        "@typescript-eslint/**",
+        "eslint",
+        "@eslint/js",
+        "eslint-config-prettier",
+        "jest",
+        "jest-environment-jsdom",
+        "jest-preset-angular",
+        "jest-util",
+        "ts-jest",
+        "@types/jest"
+      ],
+      "enabled": false
     }
   ]
 }

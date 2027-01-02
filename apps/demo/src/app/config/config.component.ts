@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 
 import { Clipboard } from '@angular/cdk/clipboard';
 import { outputFromObservable } from '@angular/core/rxjs-interop';
@@ -32,8 +32,7 @@ import { LayerRandomizerService } from './layer-randomizer.service';
     MatTooltipModule
   ],
   templateUrl: './config.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  styleUrls: ['./config.component.scss']
+  styleUrl: './config.component.scss'
 })
 export class ConfigComponent {
   #fb = inject(NonNullableFormBuilder);

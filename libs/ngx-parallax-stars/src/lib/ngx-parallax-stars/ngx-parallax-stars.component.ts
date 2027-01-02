@@ -17,9 +17,8 @@ import { toSignal } from '@angular/core/rxjs-interop';
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'ngx-parallax-stars',
-  imports: [],
   template: '',
-  styles: [':host { display: block; overflow: hidden; }'],
+  styles: ':host { display: block; overflow: hidden; }',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class NgxParallaxStarsComponent {
@@ -43,14 +42,17 @@ export class NgxParallaxStarsComponent {
   );
 
   constructor() {
-    effect(() => {
-      const size = this.#size();
+    effect(
+      () => {
+        const size = this.#size();
 
-      if (size) {
-        this.#renderStars(this.layers(), size.width, size.height);
-        this.#initialized.set(true);
-      }
-    });
+        if (size) {
+          this.#renderStars(this.layers(), size.width, size.height);
+          this.#initialized.set(true);
+        }
+      },
+      { allowSignalWrites: true }
+    );
   }
 
   #renderStars(layers: StarLayer[], width: number, height: number): void {

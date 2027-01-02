@@ -84,7 +84,7 @@
 }
 
 :host::ng-deep {
-  mat-checkbox label {
+  mat-checkbox .mat-internal-form-field-label {
     font-family: Comfortaa, sans-serif;
     color: black;
     font-size: 1rem;

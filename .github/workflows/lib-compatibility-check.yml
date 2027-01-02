@@ -3,23 +3,22 @@ name: Library compatibility check
 on:
   workflow_call:
 
+permissions:
+  contents: read
+
 jobs:
-  lib-compatibility-check:
-    name: Library compatibility check
+  pack:
+    name: Pack library
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        angular-version: [17, 18, 19, 20, 21, 22]
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
 
       - name: Setup node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: '.node-version'
           cache: 'pnpm'
@@ -27,11 +26,61 @@ jobs:
       - name: Install dependencies
         run: pnpm install
 
-      - name: Override Angular version ${{ matrix.angular-version }}
-        run: |
-          pnpm add --force \
-            @angular/common@${{ matrix.angular-version }} \
-            @angular/core@${{ matrix.angular-version }}
-
       - name: Build
         run: pnpm nx build ngx-parallax-stars --configuration=production
+
+      - name: Pack package
+        run: |
+          npm pkg set version=0.0.0
+          npm pack --pack-destination '..'
+        working-directory: dist/libs/ngx-parallax-stars
+
+      - name: Upload package
+        uses: actions/upload-artifact@v7
+        with:
+          name: compatibility-check-package
+          path: dist/libs/ngx-parallax-stars-0.0.0.tgz
+          if-no-files-found: error
+          retention-days: 1
+
+  consumer:
+    name: Angular ${{ matrix.angular }}
+    runs-on: ubuntu-latest
+    needs: pack
+    strategy:
+      fail-fast: false
+      matrix:
+        # First entry: exact minimum from the peerDependencies. Others: latest release of each major.
+        # The Node.js version has to be supported by that Angular version, see https://angular.dev/reference/versions
+        include:
+          - angular: '17.1.0'
+            node: 20
+          - angular: '17'
+            node: 20
+          - angular: '18'
+            node: 22
+          - angular: '19'
+            node: 22
+          - angular: '20'
+            node: 24
+          - angular: '21'
+            node: 24
+          - angular: '22'
+            node: 26
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup node
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+
+      - name: Download package
+        uses: actions/download-artifact@v8
+        with:
+          name: compatibility-check-package
+
+      - name: Build consumer app
+        run: node tools/check-compatibility.mjs ngx-parallax-stars-0.0.0.tgz ${{ matrix.angular }}

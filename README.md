@@ -20,7 +20,7 @@ Available on [npm](https://www.npmjs.org/package/ngx-parallax-stars/).
 npm install ngx-parallax-stars
 ```
 
-Required Angular version: `>=17.0.0`
+Required Angular version: `>=17.1.0`
 
 ## Usage
 
