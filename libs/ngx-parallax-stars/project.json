@@ -7,16 +7,18 @@
   "tags": [],
   "targets": {
     "build": {
-      "executor": "@nx/angular:package",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "executor": "@nx/angular:library",
+      "outputs": ["{options.outputPath}"],
       "defaultConfiguration": "production",
       "options": {
-        "project": "libs/ngx-parallax-stars/ng-package.json",
-        "tsConfig": "libs/ngx-parallax-stars/tsconfig.lib.json"
+        "tsConfig": "libs/ngx-parallax-stars/tsconfig.lib.json",
+        "outputPath": "dist/libs/ngx-parallax-stars",
+        "compilationMode": "full"
       },
       "configurations": {
         "production": {
-          "tsConfig": "libs/ngx-parallax-stars/tsconfig.lib.prod.json"
+          "tsConfig": "libs/ngx-parallax-stars/tsconfig.lib.prod.json",
+          "compilationMode": "partial"
         },
         "development": {}
       }

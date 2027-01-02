@@ -20,7 +20,12 @@
           "passWithNoTests": true
         }
       }
-    ]
+    ],
+    "@nx/angular:library": {
+      "cache": true,
+      "dependsOn": ["^build"],
+      "inputs": ["default", "^default"]
+    }
   },
   "generators": {
     "@nx/angular:application": {
