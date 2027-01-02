@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+reviews:
+  profile: quiet
+  # CodeRabbit's verdict must not affect merging.
+  request_changes_workflow: false
+  fail_commit_status: false
+  auto_approvals:
+    enabled: false
+  high_level_summary: false
+  sequence_diagrams: false
+  estimate_code_review_effort: false
+  related_prs: false
+  suggested_labels: false
+  suggested_reviewers: false
+  in_progress_fortune: false
+  poem: false
+  auto_review:
+    enabled: true
+    drafts: false
+    # Open-source reviews are rate limited. Request follow-ups with `@coderabbitai review`.
+    auto_incremental_review: false
+    ignore_usernames:
+      - 'renovate[bot]'
+  # Lockfiles, build output, images and fonts are already excluded by default.
+  path_filters:
+    - '!LICENSE.md'
+    - '!migrations.json'
+  path_instructions:
+    - path: 'libs/ngx-parallax-stars/**'
+      instructions: |
+        This is the published npm library. peerDependencies allow Angular >=17 and CI builds against 17 to 22.
+        - Flag Angular APIs that do not exist in Angular 17.
+        - Flag breaking changes to the exports in src/index.ts, the component inputs, StarLayer or the selector.
+        - Flag public API changes that README.md does not reflect.
+        - Flag leaked subscriptions, observers or animations.
+    - path: 'apps/demo/**'
+      instructions: |
+        Demo app deployed to GitHub Pages, not part of the published package. Report only real bugs.
+    - path: '.github/workflows/**'
+      instructions: |
+        publish-package.yml publishes to npm on `v*` tags and deploy-demo.yml deploys on pushes to main.
+        Focus on secret exposure, excessive permissions and changes that could publish or deploy unintentionally.
+  finishing_touches:
+    docstrings:
+      enabled: false
+    unit_tests:
+      enabled: false
+  pre_merge_checks:
+    docstrings:
+      mode: 'off'
+    title:
+      mode: warning
+      requirements: 'Use Conventional Commits, for example `fix: handle zero-sized host`.'
+    description:
+      mode: 'off'
+  tools:
+    # CI already runs ESLint and Prettier.
+    eslint:
+      enabled: false
+    markdownlint:
+      enabled: false
