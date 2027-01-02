@@ -59,7 +59,7 @@
     "angular-eslint": "22.9.0",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.0.0",
-    "globals": "^14.0.0",
+    "globals": "^17.15.1",
     "jest": "30.5.2",
     "jest-environment-jsdom": "30.5.2",
     "jest-preset-angular": "17.0.0",
