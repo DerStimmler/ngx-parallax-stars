@@ -52,7 +52,7 @@
     "@nx/workspace": "24.2.1",
     "@schematics/angular": "~22.3.0",
     "@types/jest": "30.0.0",
-    "@types/node": "^22.10.5",
+    "@types/node": "^26.6.12",
     "@typescript-eslint/eslint-plugin": "8.79.0",
     "@typescript-eslint/parser": "8.79.0",
     "@typescript-eslint/utils": "8.79.0",
