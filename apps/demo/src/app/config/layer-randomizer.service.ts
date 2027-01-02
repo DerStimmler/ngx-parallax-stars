@@ -1,7 +1,7 @@
-import { Injectable } from '@angular/core';
+import { Service } from '@angular/core';
 import { StarLayer } from 'ngx-parallax-stars';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class LayerRandomizerService {
   generateRandomLayers(): StarLayer[] {
     const layerCount = this.#generateRandomInteger(3, 4);
