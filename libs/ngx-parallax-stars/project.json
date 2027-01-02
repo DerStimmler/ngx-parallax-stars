@@ -28,10 +28,6 @@
         "jestConfig": "libs/ngx-parallax-stars/jest.config.ts",
         "tsConfig": "libs/ngx-parallax-stars/tsconfig.spec.json"
       }
-    },
-    "lint": {
-      "executor": "@nx/eslint:lint",
-      "outputs": ["{options.outputFile}"]
     }
   }
 }
