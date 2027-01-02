@@ -8,9 +8,8 @@ import { toSignal } from '@angular/core/rxjs-interop';
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'ngx-parallax-stars',
-  imports: [],
   template: '',
-  styles: [':host { display: block; overflow: hidden; }'],
+  styles: ':host { display: block; overflow: hidden; }',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class NgxParallaxStarsComponent {
