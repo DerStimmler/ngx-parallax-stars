@@ -1,13 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  effect,
-  ElementRef,
-  inject,
-  input,
-  Renderer2,
-  signal
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, ElementRef, inject, input, Renderer2 } from '@angular/core';
 
 import { defaultStarLayers, StarLayer } from '../star-layer';
 import { randomInt, resizeObservable } from '../utils';
@@ -33,10 +24,11 @@ export class NgxParallaxStarsComponent {
   responsive = input<boolean>(true);
   #renderer = inject(Renderer2);
   #elRef = inject(ElementRef);
-  #initialized = signal(false);
+  // Not a signal: Angular 17 and 18 do not allow writing signals in an effect.
+  #initialized = false;
   #size = toSignal(
     resizeObservable(this.#elRef.nativeElement).pipe(
-      filter(() => this.responsive() || !this.#initialized()),
+      filter(() => this.responsive() || !this.#initialized),
       debounceTime(100),
       distinctUntilChanged()
     )
@@ -48,7 +40,7 @@ export class NgxParallaxStarsComponent {
 
       if (size) {
         this.#renderStars(this.layers(), size.width, size.height);
-        this.#initialized.set(true);
+        this.#initialized = true;
       }
     });
   }
