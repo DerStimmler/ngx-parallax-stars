@@ -96,5 +96,8 @@
   "neverConnectToCloud": true,
   "migrate": {
     "agentic": true
+  },
+  "affected": {
+    "legacy": true
   }
 }
