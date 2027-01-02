@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { defaultStarLayers, NgxParallaxStarsComponent, StarLayer } from 'ngx-parallax-stars';
 import { MatButtonModule } from '@angular/material/button';
@@ -18,8 +18,7 @@ import { MouseHighlighterComponent } from '../mouse-highlighter/mouse-highlighte
     MouseHighlighterComponent
   ],
   templateUrl: './main.component.html',
-  styleUrls: ['./main.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  styleUrl: './main.component.scss'
 })
 export class MainComponent {
   repoUrl = 'https://github.com/DerStimmler/ngx-parallax-stars';
