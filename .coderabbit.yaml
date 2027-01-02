@@ -29,8 +29,8 @@ reviews:
   path_instructions:
     - path: 'libs/ngx-parallax-stars/**'
       instructions: |
-        This is the published npm library. peerDependencies allow Angular >=17 and CI builds against 17 to 22.
-        - Flag Angular APIs that do not exist in Angular 17.
+        This is the published npm library. peerDependencies allow Angular >=17.1 and CI builds consumer apps with 17.1.0 and the latest 17 to 22.
+        - Flag Angular APIs that do not exist in Angular 17.1.
         - Flag breaking changes to the exports in src/index.ts, the component inputs, StarLayer or the selector.
         - Flag public API changes that README.md does not reflect.
         - Flag leaked subscriptions, observers or animations.

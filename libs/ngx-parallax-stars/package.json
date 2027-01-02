@@ -22,8 +22,8 @@
   },
   "homepage": "https://derstimmler.github.io/ngx-parallax-stars/",
   "peerDependencies": {
-    "@angular/common": ">=17.0.0",
-    "@angular/core": ">=17.0.0"
+    "@angular/common": ">=17.1.0",
+    "@angular/core": ">=17.1.0"
   },
   "sideEffects": false,
   "exports": {
